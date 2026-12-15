@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: agent-rent-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # Optional MySQL 8 service if local MySQL is not used
+  # mysql:
+  #   image: mysql:8.0
+  #   container_name: agent-rent-mysql
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: root
+  #     MYSQL_DATABASE: agent_rent
+  #   ports:
+  #     - "3307:3306"
+  #   volumes:
+  #     - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+  #     - ./sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql

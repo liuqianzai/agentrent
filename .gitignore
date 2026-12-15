@@ -1,0 +1,15 @@
+# Build & IDE
+target/
+.idea/
+*.iml
+*.log
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Environment
+.env
+.env.local
+*.local
